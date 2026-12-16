@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 09 - DOM and Events</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>LAB 09</h1>
+    <h2>JavaScript DOM and Events</h2>
+    <p>Đinh Thị Ngọc Diệp - 88232020202</p>
+    <a href="../index.html">Quay về trang chủ</a>
+</header>
+
+<main>
+
+    <section>
+        <h2>1. DOM Selectors</h2>
+        <p id="noiDung">Sản phẩm: Bàn phím máy tính</p>
+
+        <button id="btnDoc">Đọc nội dung</button>
+
+        <p id="ketQua1"></p>
+    </section>
+
+    <section>
+        <h2>2. DOM Manipulation</h2>
+
+        <p id="sanPham">Sản phẩm đang được bán</p>
+
+        <button id="btnThayDoi">
+            Thay đổi nội dung
+        </button>
+    </section>
+
+    <section>
+        <h2>3. Style Manipulation</h2>
+
+        <p id="gia">Giá sản phẩm: 250.000 đồng</p>
+
+        <button id="btnMau">Đổi màu chữ</button>
+        <button id="btnDatLai">Đặt lại</button>
+    </section>
+
+    <section>
+        <h2>4. Create and Remove Elements</h2>
+
+        <p>Mô phỏng giỏ hàng thương mại điện tử.</p>
+
+        <input type="text" id="tenSanPham"
+               placeholder="Nhập tên sản phẩm">
+
+        <button id="btnThem">Thêm sản phẩm</button>
+        <button id="btnXoa">Xóa sản phẩm cuối</button>
+
+        <ul id="gioHang"></ul>
+
+        <p id="thongBaoGioHang"></p>
+    </section>
+
+    <section>
+        <h2>5. Mouse Events</h2>
+
+        <div id="vungTuongTac"
+             style="padding: 30px;
+                    background: #e0f2f1;
+                    text-align: center;
+                    border-radius: 8px;">
+
+            Di chuyển chuột vào khu vực này
+
+        </div>
+    </section>
+
+    <section>
+        <h2>6. Form Validation</h2>
+
+        <form id="formDangKy" novalidate>
+
+            <label for="hoTen">Họ và tên:</label>
+            <br>
+            <input type="text" id="hoTen"
+                   placeholder="Nhập họ và tên">
+
+            <br><br>
+
+            <label for="email">Email:</label>
+            <br>
+            <input type="email" id="email"
+                   placeholder="Nhập địa chỉ email">
+
+            <br><br>
+
+            <label for="matKhau">Mật khẩu:</label>
+            <br>
+            <input type="password" id="matKhau"
+                   placeholder="Tối thiểu 6 ký tự">
+
+            <br><br>
+
+            <button type="submit">Đăng ký</button>
+            <button type="reset">Nhập lại</button>
+
+        </form>
+
+        <p id="thongBao" aria-live="polite"></p>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Đinh Thị Ngọc Diệp | UEH</p>
+</footer>
+
+<script>
+
+    // 1. DOM Selectors
+
+    document.getElementById("btnDoc")
+        .addEventListener("click", function () {
+
+            let noiDung =
+                document.getElementById("noiDung").textContent;
+
+            document.getElementById("ketQua1").textContent =
+                "Nội dung đọc được: " + noiDung;
+
+            console.log(noiDung);
+        });
+
+
+    // 2. DOM Manipulation
+
+    document.getElementById("btnThayDoi")
+        .addEventListener("click", function () {
+
+            document.getElementById("sanPham").textContent =
+                "Sản phẩm đang được khuyến mãi 20%!";
+        });
+
+
+    // 3. Style Manipulation
+
+    document.getElementById("btnMau")
+        .addEventListener("click", function () {
+
+            let gia = document.getElementById("gia");
+
+            gia.style.color = "red";
+            gia.style.fontWeight = "bold";
+        });
+
+    document.getElementById("btnDatLai")
+        .addEventListener("click", function () {
+
+            let gia = document.getElementById("gia");
+
+            gia.style.color = "";
+            gia.style.fontWeight = "";
+        });
+
+
+    // 4. Create and Remove Elements
+
+    const gioHang = document.getElementById("gioHang");
+    const thongBaoGioHang =
+        document.getElementById("thongBaoGioHang");
+
+    document.getElementById("btnThem")
+        .addEventListener("click", function () {
+
+            let input = document.getElementById("tenSanPham");
+            let ten = input.value.trim();
+
+            if (ten === "") {
+
+                thongBaoGioHang.textContent =
+                    "Vui lòng nhập tên sản phẩm!";
+
+                return;
+            }
+
+            let li = document.createElement("li");
+            li.textContent = ten;
+
+            gioHang.appendChild(li);
+
+            input.value = "";
+
+            thongBaoGioHang.textContent =
+                "Số sản phẩm trong giỏ: " +
+                gioHang.children.length;
+        });
+
+    document.getElementById("btnXoa")
+        .addEventListener("click", function () {
+
+            if (gioHang.lastElementChild) {
+                gioHang.lastElementChild.remove();
+            }
+
+            thongBaoGioHang.textContent =
+                "Số sản phẩm trong giỏ: " +
+                gioHang.children.length;
+        });
+
+
+    // 5. Mouse Events
+
+    const vungTuongTac =
+        document.getElementById("vungTuongTac");
+
+    vungTuongTac.addEventListener("mouseover", function () {
+
+        this.style.backgroundColor = "#005b60";
+        this.style.color = "white";
+
+        this.textContent =
+            "Bạn đang di chuyển chuột vào!";
+    });
+
+    vungTuongTac.addEventListener("mouseout", function () {
+
+        this.style.backgroundColor = "#e0f2f1";
+        this.style.color = "#25363b";
+
+        this.textContent =
+            "Di chuyển chuột vào khu vực này";
+    });
+
+
+    // 6. Form Validation
+
+    const form = document.getElementById("formDangKy");
+
+    form.addEventListener("submit", function (event) {
+
+        event.preventDefault();
+
+        let hoTen =
+            document.getElementById("hoTen").value.trim();
+
+        let emailInput = document.getElementById("email");
+
+        let email = emailInput.value.trim();
+
+        let matKhau =
+            document.getElementById("matKhau").value;
+
+        let thongBao =
+            document.getElementById("thongBao");
+
+        thongBao.style.color = "red";
+
+        if (hoTen === "") {
+
+            thongBao.textContent =
+                "Vui lòng nhập họ và tên!";
+
+        } else if (email === "" || !emailInput.validity.valid) {
+
+            thongBao.textContent =
+                "Email không hợp lệ!";
+
+        } else if (matKhau.length < 6) {
+
+            thongBao.textContent =
+                "Mật khẩu phải có ít nhất 6 ký tự!";
+
+        } else {
+
+            thongBao.style.color = "green";
+
+            thongBao.textContent =
+                "Kiểm tra thành công: " + hoTen;
+
+            console.log("Biểu mẫu hợp lệ");
+        }
+
+    });
+
+    form.addEventListener("reset", function () {
+
+        document.getElementById("thongBao").textContent = "";
+
+    });
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,314 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lab 10 - jQuery</title>
+
+    <link rel="stylesheet" href="../css/style.css">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+</head>
+
+<body>
+
+<header>
+    <h1>LAB 10</h1>
+    <h2>JavaScript 3: jQuery</h2>
+    <p>Đinh Thị Ngọc Diệp - 88232020202</p>
+    <a href="../index.html">Quay về trang chủ</a>
+</header>
+
+<main>
+
+    <section>
+        <h2>1. jQuery Selectors</h2>
+
+        <p class="sanPham">Laptop</p>
+        <p class="sanPham">Chuột máy tính</p>
+        <p class="sanPham">Bàn phím</p>
+
+        <button id="btnChon">Chọn sản phẩm</button>
+
+        <p id="ketQua1"></p>
+    </section>
+
+    <section>
+        <h2>2. jQuery Events</h2>
+
+        <button id="btnClick">Nhấn vào đây</button>
+
+        <p id="ketQua2"></p>
+    </section>
+
+    <section>
+        <h2>3. DOM Manipulation</h2>
+
+        <input type="text" id="tenSanPham"
+               placeholder="Nhập tên sản phẩm">
+
+        <button id="btnThem">Thêm sản phẩm</button>
+        <button id="btnXoa">Xóa sản phẩm cuối</button>
+
+        <ul id="danhSach"></ul>
+
+        <p id="ketQua3"></p>
+    </section>
+
+    <section>
+        <h2>4. jQuery Effects</h2>
+
+        <button id="btnAn">Ẩn</button>
+        <button id="btnHien">Hiện</button>
+        <button id="btnChuyen">Ẩn / Hiện</button>
+
+        <div id="hopHieuUng"
+             style="background: #e0f2f1;
+                    padding: 25px;
+                    margin-top: 15px;
+                    border-radius: 8px;">
+
+            Chương trình khuyến mãi cuối năm - Giảm giá 20%.
+
+        </div>
+    </section>
+
+    <section>
+        <h2>5. Simple jQuery Animation</h2>
+
+        <button id="btnAnimation">Chạy hiệu ứng</button>
+        <button id="btnReset">Đặt lại</button>
+
+        <div style="overflow: hidden;">
+
+            <div id="hopAnimation"
+                 style="width: 80px;
+                        height: 80px;
+                        background: #005b60;
+                        position: relative;
+                        margin-top: 20px;
+                        border-radius: 8px;">
+            </div>
+
+        </div>
+    </section>
+
+    <section>
+        <h2>6. GET Requests and jqXHR</h2>
+
+        <p>Tải dữ liệu sản phẩm từ file JSON.</p>
+
+        <button id="btnTai">Tải dữ liệu sản phẩm</button>
+        <button id="btnLoi">Kiểm tra lỗi GET</button>
+
+        <p id="trangThai" aria-live="polite"></p>
+
+        <ul id="duLieu"></ul>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Đinh Thị Ngọc Diệp | UEH</p>
+</footer>
+
+<script>
+
+$(document).ready(function () {
+
+    // 1. jQuery Selectors
+
+    $("#btnChon").on("click", function () {
+
+        $(".sanPham").css({
+            "color": "#005b60",
+            "font-weight": "bold",
+            "background-color": "#e0f2f1",
+            "padding": "10px"
+        });
+
+        $("#ketQua1").text(
+            "Đã chọn " + $(".sanPham").length + " sản phẩm."
+        );
+
+        console.log("Số sản phẩm:", $(".sanPham").length);
+
+    });
+
+
+    // 2. jQuery Events
+
+    let soLanNhan = 0;
+
+    $("#btnClick").on("click", function () {
+
+        soLanNhan++;
+
+        $("#ketQua2").text(
+            "Bạn đã nhấn nút " + soLanNhan + " lần."
+        );
+
+    });
+
+
+    // 3. DOM Manipulation
+
+    $("#btnThem").on("click", function () {
+
+        let ten = $("#tenSanPham").val().trim();
+
+        if (ten === "") {
+
+            $("#ketQua3").text(
+                "Vui lòng nhập tên sản phẩm!"
+            );
+
+            return;
+        }
+
+        $("<li>").text(ten).appendTo("#danhSach");
+
+        $("#tenSanPham").val("");
+
+        $("#ketQua3").text(
+            "Số sản phẩm: " + $("#danhSach li").length
+        );
+
+    });
+
+    $("#btnXoa").on("click", function () {
+
+        $("#danhSach li").last().remove();
+
+        $("#ketQua3").text(
+            "Số sản phẩm: " + $("#danhSach li").length
+        );
+
+    });
+
+
+    // 4. jQuery Effects
+
+    $("#btnAn").on("click", function () {
+
+        $("#hopHieuUng").stop(true, true).fadeOut(500);
+
+    });
+
+    $("#btnHien").on("click", function () {
+
+        $("#hopHieuUng").stop(true, true).fadeIn(500);
+
+    });
+
+    $("#btnChuyen").on("click", function () {
+
+        $("#hopHieuUng").stop(true, true).slideToggle(500);
+
+    });
+
+
+    // 5. Animation
+
+    $("#btnAnimation").on("click", function () {
+
+        $("#hopAnimation").stop(true).animate({
+
+            left: "40%",
+            width: "120px",
+            height: "120px",
+            opacity: 0.6
+
+        }, 1000);
+
+    });
+
+    $("#btnReset").on("click", function () {
+
+        $("#hopAnimation").stop(true).animate({
+
+            left: "0",
+            width: "80px",
+            height: "80px",
+            opacity: 1
+
+        }, 500);
+
+    });
+
+
+    // 6. GET Requests and jqXHR
+
+    function taiDuLieu(duongDan) {
+
+        $("#trangThai").text("Đang tải dữ liệu...");
+        $("#duLieu").empty();
+
+        $("#btnTai, #btnLoi").prop("disabled", true);
+
+        $.getJSON(duongDan)
+
+            .done(function (data, textStatus, jqXHR) {
+
+                $("#trangThai").text(
+                    "Tải dữ liệu thành công - HTTP " +
+                    jqXHR.status
+                );
+
+                $.each(data, function (index, item) {
+
+                    $("<li>").text(
+
+                        item.ten + " - " +
+                        item.gia.toLocaleString("vi-VN") +
+                        " đồng"
+
+                    ).appendTo("#duLieu");
+
+                });
+
+                console.log("Dữ liệu sản phẩm:", data);
+                console.log("HTTP Status:", jqXHR.status);
+
+            })
+
+            .fail(function (jqXHR) {
+
+                $("#trangThai").text(
+                    "Không tải được dữ liệu - HTTP " +
+                    jqXHR.status
+                );
+
+                console.log("GET thất bại:", jqXHR.status);
+
+            })
+
+            .always(function () {
+
+                $("#btnTai, #btnLoi").prop("disabled", false);
+
+            });
+
+    }
+
+    $("#btnTai").on("click", function () {
+
+        taiDuLieu("data.json");
+
+    });
+
+    $("#btnLoi").on("click", function () {
+
+        taiDuLieu("khong-ton-tai.json");
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

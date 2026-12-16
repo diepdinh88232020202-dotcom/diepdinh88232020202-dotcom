@@ -1,0 +1,19 @@
+
+[
+    {
+        "ten": "Laptop",
+        "gia": 15000000
+    },
+    {
+        "ten": "Chuột máy tính",
+        "gia": 350000
+    },
+    {
+        "ten": "Bàn phím",
+        "gia": 250000
+    },
+    {
+        "ten": "Tai nghe",
+        "gia": 450000
+    }
+]

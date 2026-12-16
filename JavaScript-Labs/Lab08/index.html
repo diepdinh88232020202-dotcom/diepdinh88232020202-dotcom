@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lab 08 - JavaScript Language Foundations</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>LAB 08</h1>
+    <h2>JavaScript Language Foundations</h2>
+    <p>Đinh Thị Ngọc Diệp - 88232020202</p>
+    <a href="../index.html">Quay về trang chủ</a>
+</header>
+
+<main>
+
+    <section>
+        <h2>1. Variables and Data Types</h2>
+        <p>Khai báo biến và các kiểu dữ liệu.</p>
+        <button onclick="bai1()">Chạy chương trình</button>
+        <p id="kq1"></p>
+    </section>
+
+    <section>
+        <h2>2. String</h2>
+        <p>Thực hành xử lý chuỗi ký tự.</p>
+        <button onclick="bai2()">Chạy chương trình</button>
+        <p id="kq2"></p>
+    </section>
+
+    <section>
+        <h2>3. Date</h2>
+        <p>Hiển thị ngày tháng hiện tại.</p>
+        <button onclick="bai3()">Chạy chương trình</button>
+        <p id="kq3"></p>
+    </section>
+
+    <section>
+        <h2>4. Array</h2>
+        <p>Làm việc với mảng sản phẩm.</p>
+        <button onclick="bai4()">Chạy chương trình</button>
+        <p id="kq4"></p>
+    </section>
+
+    <section>
+        <h2>5. Object</h2>
+        <p>Khởi tạo đối tượng sản phẩm.</p>
+        <button onclick="bai5()">Chạy chương trình</button>
+        <p id="kq5"></p>
+    </section>
+
+    <section>
+        <h2>6. Functions</h2>
+        <p>Ứng dụng hàm vào tính tiền đơn hàng.</p>
+
+        <label>Đơn giá (VNĐ):</label>
+        <input type="number" id="dongia" value="250000" min="0">
+
+        <br><br>
+
+        <label>Số lượng:</label>
+        <input type="number" id="soluong" value="2" min="1">
+
+        <br><br>
+
+        <button onclick="bai6()">Tính tổng tiền</button>
+        <p id="kq6"></p>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Đinh Thị Ngọc Diệp | UEH</p>
+</footer>
+
+<script>
+
+    function bai1() {
+        let hoTen = "Đinh Thị Ngọc Diệp";
+        let tuoi = 22;
+        let sinhVien = true;
+
+        document.getElementById("kq1").textContent =
+            "Họ tên: " + hoTen +
+            " | Tuổi minh họa: " + tuoi +
+            " | Sinh viên: " + sinhVien;
+
+        console.log(hoTen, tuoi, sinhVien);
+    }
+
+    function bai2() {
+        let chuoi = "JavaScript";
+
+        document.getElementById("kq2").textContent =
+            "Chuỗi: " + chuoi +
+            " | Độ dài: " + chuoi.length +
+            " | Viết hoa: " + chuoi.toUpperCase();
+    }
+
+    function bai3() {
+        let ngay = new Date();
+
+        document.getElementById("kq3").textContent =
+            "Ngày hiện tại: " +
+            ngay.toLocaleDateString("vi-VN");
+    }
+
+    function bai4() {
+        let sanPham = [
+            "Laptop",
+            "Chuột máy tính",
+            "Bàn phím"
+        ];
+
+        sanPham.push("Tai nghe");
+
+        document.getElementById("kq4").textContent =
+            "Danh sách sản phẩm: " + sanPham.join(", ");
+
+        console.log(sanPham);
+    }
+
+    function bai5() {
+        let sanPham = {
+            ten: "Bàn phím",
+            gia: 250000,
+            soLuong: 2
+        };
+
+        document.getElementById("kq5").textContent =
+            "Sản phẩm: " + sanPham.ten +
+            " | Giá: " +
+            sanPham.gia.toLocaleString("vi-VN") +
+            " đồng | Số lượng: " + sanPham.soLuong;
+
+        console.log(sanPham);
+    }
+
+    function bai6() {
+        let donGia = document.getElementById("dongia").valueAsNumber;
+        let soLuong = document.getElementById("soluong").valueAsNumber;
+
+        if (!Number.isFinite(donGia) || donGia < 0 ||
+            !Number.isInteger(soLuong) || soLuong < 1) {
+
+            document.getElementById("kq6").textContent =
+                "Vui lòng nhập đơn giá và số lượng hợp lệ!";
+
+            return;
+        }
+
+        let tongTien = donGia * soLuong;
+
+        document.getElementById("kq6").textContent =
+            "Tổng tiền: " +
+            tongTien.toLocaleString("vi-VN") + " đồng";
+
+        console.log("Tổng tiền:", tongTien);
+    }
+
+</script>
+
+</body>
+</html>
