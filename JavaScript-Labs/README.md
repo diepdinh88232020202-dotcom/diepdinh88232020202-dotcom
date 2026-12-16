@@ -80,10 +80,6 @@ website thương mại điện tử.
 https://github.com/diepdinh88232020202-dotcom/diepdinh88232020202-dotcom
 
 ### GitHub Pages
-
-
-### GitHub Pages
-
 - [Trang chủ JavaScript Labs](https://diepdinh88232020202-dotcom.github.io/diepdinh88232020202-dotcom/JavaScript-Labs/)
 - [Lab 08](https://diepdinh88232020202-dotcom.github.io/diepdinh88232020202-dotcom/JavaScript-Labs/Lab08/)
 - [Lab 09](https://diepdinh88232020202-dotcom.github.io/diepdinh88232020202-dotcom/JavaScript-Labs/Lab09/)
