@@ -81,7 +81,13 @@ https://github.com/diepdinh88232020202-dotcom/diepdinh88232020202-dotcom
 
 ### GitHub Pages
 
-Cập nhật sau khi triển khai thành công.
+
+### GitHub Pages
+
+- [Trang chủ JavaScript Labs](https://diepdinh88232020202-dotcom.github.io/diepdinh88232020202-dotcom/JavaScript-Labs/)
+- [Lab 08](https://diepdinh88232020202-dotcom.github.io/diepdinh88232020202-dotcom/JavaScript-Labs/Lab08/)
+- [Lab 09](https://diepdinh88232020202-dotcom.github.io/diepdinh88232020202-dotcom/JavaScript-Labs/Lab09/)
+- [Lab 10](https://diepdinh88232020202-dotcom.github.io/diepdinh88232020202-dotcom/JavaScript-Labs/Lab10/)
 
 ## 8. Phạm vi thực hành
 
